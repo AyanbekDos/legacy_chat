@@ -35,6 +35,7 @@ venv/
 logs/
 *.log
 /data/
+/docs/personas/
 
 # BMad / AI
 .ai/

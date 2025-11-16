@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legacy Chat — Загрузка переписки</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Legacy Chat</h1>
+        <p>Создаём цифровую копию общения с близким человеком. Каждый ответ заканчивается «Я ии-копия».</p>
+        <div class="cta">
+          <a href="#upload" class="button primary">Загрузить переписку</a>
+          <a href="#" class="button secondary">Telegram демо</a>
+        </div>
+      </header>
+
+      <section class="card" id="instructions">
+        <h2>Как экспортировать чат WhatsApp</h2>
+        <ol>
+          <li>Откройте чат в WhatsApp → Меню → «Ещё» → «Экспорт чата».</li>
+          <li>Выберите «Без медиа» и сохраните ZIP-файл.</li>
+          <li>Перенесите файл на эту страницу и заполните краткую историю.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="upload">
+        <h2>Загрузите переписку</h2>
+        <form id="upload-form">
+          <label>ZIP-файл переписки
+            <input type="file" name="file" accept=".zip" required />
+          </label>
+          <label>Телефон родственника
+            <input type="tel" name="phone" placeholder="+7 999 123-45-67" required />
+          </label>
+          <label>Степень родства
+            <select name="relation">
+              <option value="Брат">Брат</option>
+              <option value="Сестра">Сестра</option>
+              <option value="Мама">Мама</option>
+              <option value="Папа">Папа</option>
+              <option value="Партнёр">Партнёр</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+          <label>Краткая история / рекомендации
+            <textarea name="story" rows="4" placeholder="Расскажите, каким был человек, о чём говорить, чего избегать"></textarea>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="consent" required /> Я подтверждаю право использовать эту переписку и согласен с Privacy Policy.
+          </label>
+          <button type="submit" class="button primary">Создать ИИ-копию</button>
+          <p class="error" id="form-error"></p>
+        </form>
+      </section>
+
+      <section class="card" id="progress-card" hidden>
+        <h2>Обработка переписки</h2>
+        <ol id="progress-steps">
+          <li data-stage="parsing">Парсим чат</li>
+          <li data-stage="exemplar_selection">Находим эталонные сообщения</li>
+          <li data-stage="prompt_generation">Создаём мастер-промпт</li>
+          <li data-stage="rag_indexing">Индексируем память</li>
+        </ol>
+        <p id="progress-status">Готовим данные...</p>
+      </section>
+
+      <section class="card">
+        <h2>Privacy & хранение</h2>
+        <p>ZIP-файлы хранятся в приватном хранилище, очищенные сообщения индексируются в Qdrant. Команда не читает переписки вручную. Можно запросить удаление в любой момент.</p>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
